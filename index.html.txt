@@ -1,0 +1,205 @@
+[23:00, 15/09/2025] Iveson Fernandes: <!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Calculadora de Preço de Adesivos</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f5f5;
+      text-align: center;
+      padding: 30px;
+    }
+    .card {
+      background: #fff;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      max-width: 400px;…
+[12:22, 16/09/2025] Iveson Fernandes: <!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Calculadora de Preço por Medida (cm → m²)</title>
+  <style>
+    :root{--bg:#0f1724;--card:#0b1220;--muted:#9aa4b2;--accent:#06b6d4;--glass: rgba(255,255,255,0.03)}
+    html,body{height:100%;margin:0;font-family:Inter,system-ui,Arial;background:linear-gradient(180deg,#071028 0%, #081426 60%);color:#e6eef6}
+    .wrap{max-width:960px;margin:28px auto;padding:20px}
+    header{display:flex;align-items:center;gap:16px}
+    h1{margin:0;font-size:20px}
+    .card{background:var(--card);padding:18px;border-radius:12px;box-shadow:0 6px 20px rgba(2,6,23,0.6)}
+    form{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+    label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
+    input[type=number], input[type=text], select{width:100%;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:var(--glass);color:inherit}
+    .full{grid-column:1/-1}
+    .actions{display:flex;gap:8px;flex-wrap:wrap}
+    button{padding:10px 14px;border-radius:8px;border:none;background:var(--accent);color:#042024;cursor:pointer}
+    .result{margin-top:14px;padding:14px;border-radius:10px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01))}
+    .row{display:flex;justify-content:space-between;gap:12px;margin-bottom:8px}
+    table{width:100%;border-collapse:collapse;margin-top:12px}
+    th,td{padding:10px;border-bottom:1px solid rgba(255,255,255,0.04);text-align:left;font-size:14px}
+    .small{font-size:12px;color:var(--muted)}
+    footer{margin-top:18px;font-size:13px;color:var(--muted)}
+    @media (max-width:700px){form{grid-template-columns:1fr} .full{grid-column:auto}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="card" style="padding:12px;display:flex;align-items:center;gap:12px">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" aria-hidden><path d="M3 3h18v18H3z" stroke="currentColor" stroke-opacity="0.12"/></svg>
+        <div>
+          <h1>Calculadora de Preço por Medida (cm → m²)</h1>
+          <div class="small">Digite altura e largura em centímetros e obtenha o preço com base no preço por metro quadrado.</div>
+        </div>
+      </div>
+    </header>
+
+    <section class="card" style="margin-top:16px">
+      <form id="form">
+        <div>
+          <label for="height">Altura (cm)</label>
+          <input id="height" type="number" min="0" step="0.1" value="10" required>
+        </div>
+
+        <div>
+          <label for="width">Largura (cm)</label>
+          <input id="width" type="number" min="0" step="0.1" value="10" required>
+        </div>
+
+        <div>
+          <label for="price_m2">Preço por m² (R$)</label>
+          <input id="price_m2" type="number" min="0" step="0.01" value="50.00" required>
+        </div>
+
+        <div>
+          <label for="quantity">Quantidade</label>
+          <input id="quantity" type="number" min="1" step="1" value="1" required>
+        </div>
+
+        <div>
+          <label for="margin">Margem (%) - opcional</label>
+          <input id="margin" type="number" min="0" step="0.1" value="0">
+        </div>
+
+        <div>
+          <label for="min_price">Preço mínimo por unidade (R$) - opcional</label>
+          <input id="min_price" type="number" min="0" step="0.01" value="0">
+        </div>
+
+        <div class="full">
+          <label for="notes">Observações (opcional)</label>
+          <input id="notes" type="text" placeholder="Ex: acabamento fosco, corte especial...">
+        </div>
+
+        <div class="full actions">
+          <button id="calc" type="button">Calcular preço</button>
+          <button id="sampleSizes" type="button">Gerar tabela de tamanhos comuns</button>
+          <button id="exportCSV" type="button">Exportar resultado (CSV)</button>
+          <button id="reset" type="button">Resetar</button>
+        </div>
+      </form>
+
+      <div id="output" class="result" style="display:none">
+        <div class="row"><strong>Área (m² por unidade)</strong><div id="area_m2">0</div></div>
+        <div class="row"><strong>Preço base (R$)</strong><div id="base_price">0</div></div>
+        <div class="row"><strong>Margem aplicada (%)</strong><div id="applied_margin">0</div></div>
+        <div class="row"><strong>Preço por unidade (R$)</strong><div id="unit_price">0</div></div>
+        <div class="row"><strong>Quantidade</strong><div id="qty">1</div></div>
+        <div class="row"><strong>Preço total (R$)</strong><div id="total_price">0</div></div>
+        <div class="row small"><div id="note_text"></div></div>
+
+        <div id="tableContainer"></div>
+      </div>
+
+    </section>
+
+    <footer class="small">Instruções: copie este arquivo como <code>index.html</code> e publique no GitHub Pages (branch <code>gh-pages</code> ou repo Settings → Pages). Este arquivo roda inteiramente no navegador.</footer>
+  </div>
+
+<script>
+  function toCurrency(v){return Number(v).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})}
+
+  function calculate(){
+    const h = parseFloat(document.getElementById('height').value) || 0;
+    const w = parseFloat(document.getElementById('width').value) || 0;
+    const priceM2 = parseFloat(document.getElementById('price_m2').value) || 0;
+    const qty = parseInt(document.getElementById('quantity').value) || 1;
+    const margin = parseFloat(document.getElementById('margin').value) || 0;
+    const minPrice = parseFloat(document.getElementById('min_price').value) || 0;
+    const notes = document.getElementById('notes').value || '';
+
+    // converter cm -> m
+    const area_m2 = (h/100) * (w/100);
+    const basePrice = area_m2 * priceM2;
+    const priceWithMargin = basePrice * (1 + margin/100);
+    // aplicar preço mínimo por unidade se informado
+    const finalUnit = Math.max(priceWithMargin, minPrice);
+    const total = finalUnit * qty;
+
+    document.getElementById('area_m2').textContent = toCurrency(area_m2);
+    document.getElementById('base_price').textContent = 'R$ ' + toCurrency(basePrice);
+    document.getElementById('applied_margin').textContent = margin + '%';
+    document.getElementById('unit_price').textContent = 'R$ ' + toCurrency(finalUnit);
+    document.getElementById('qty').textContent = qty;
+    document.getElementById('total_price').textContent = 'R$ ' + toCurrency(total);
+    document.getElementById('note_text').textContent = notes ? ('Observações: ' + notes) : '';
+
+    // Exibir resultado
+    document.getElementById('output').style.display = 'block';
+
+    // retornar objeto para uso na exportação
+    return {
+      height_cm: h, width_cm: w, area_m2: area_m2, base_price: basePrice,
+      margin_pct: margin, unit_price: finalUnit, quantity: qty, total_price: total, notes: notes
+    };
+  }
+
+  document.getElementById('calc').addEventListener('click', calculate);
+
+  document.getElementById('reset').addEventListener('click', ()=>{
+    document.getElementById('form').reset();
+    document.getElementById('output').style.display='none';
+    document.getElementById('tableContainer').innerHTML='';
+  });
+
+  // Gera uma tabela com tamanhos comuns e preços (ex: 5x5 até 100x100)
+  document.getElementById('sampleSizes').addEventListener('click', ()=>{
+    const samples = [ {h:5,w:5},{h:10,w:10},{h:15,w:20},{h:20,w:30},{h:30,w:40},{h:50,w:70},{h:100,w:100} ];
+    const container = document.getElementById('tableContainer');
+    container.innerHTML = '<h3 class="small">Tabela de preços (tamanhos comuns)</h3>';
+    let html = '<table><thead><tr><th>Tamanho (cm)</th><th>Área (m²)</th><th>Preço/unid (R$)</th><th>Preço 10 unid (R$)</th></tr></thead><tbody>';
+    const priceM2 = parseFloat(document.getElementById('price_m2').value) || 0;
+    const margin = parseFloat(document.getElementById('margin').value) || 0;
+    const minPrice = parseFloat(document.getElementById('min_price').value) || 0;
+    samples.forEach(s=>{
+      const area = (s.h/100)*(s.w/100);
+      const base = area * priceM2;
+      const withMargin = Math.max(base*(1+margin/100), minPrice);
+      html += <tr><td>${s.h} x ${s.w}</td><td>${toCurrency(area)}</td><td>R$ ${toCurrency(withMargin)}</td><td>R$ ${toCurrency(withMargin*10)}</td></tr>;
+    });
+    html += '</tbody></table>';
+    container.innerHTML += html;
+  });
+
+  // Exportar CSV com o último cálculo
+  document.getElementById('exportCSV').addEventListener('click', ()=>{
+    const data = calculate(); // garante que há dados
+    const rows = [
+      ['height_cm','width_cm','area_m2','base_price','margin_pct','unit_price','quantity','total_price','notes'],
+      [data.height_cm,data.width_cm,data.area_m2,data.base_price,data.margin_pct,data.unit_price,data.quantity,data.total_price, '"'+(data.notes||'')+'"']
+    ];
+    const csv = rows.map(r=>r.join(',')).join('\n');
+    const blob = new Blob([csv],{type:'text/csv'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = 'precificacao.csv'; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+  });
+
+  // pequenas melhorias: calcular ao pressionar Enter
+  document.getElementById('form').addEventListener('submit', (e)=>{e.preventDefault(); calculate();});
+</script>
+
+</body>
+</html>
